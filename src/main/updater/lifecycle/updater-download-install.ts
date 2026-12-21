@@ -1,3 +1,4 @@
+import { isPersonalMacBuild } from '../../startup/profile-startup/personal-mac-build'
 import { app } from 'electron'
 import {
   beginMacUpdateDownload,
@@ -179,6 +180,7 @@ export abstract class UpdaterDownloadInstall extends UpdaterInstallAdmission {
   private canDownloadAutomatically(version: string): boolean {
     return (
       app.isPackaged &&
+      !isPersonalMacBuild &&
       this.isAutomaticDownloadAndInstallEnabled() &&
       this.implicitInstallOnQuit &&
       this.automaticDownloadOfferVersion === version &&

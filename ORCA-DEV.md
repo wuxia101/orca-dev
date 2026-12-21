@@ -75,4 +75,22 @@ macOS 开发模式已有独立的 Orca Dev 身份。链接工作区默认各有�
 
 若官方已经合入某个 PR，先同步 `personal`。从更新后的 `personal` 新建一个体验工作区，例如 `git worktree add -b preview-next ../orca-preview-next personal`，只重放仍需要的 PR。保留旧工作区用于比对和回退，避免重复合入官方已压缩合并的提交。需要撤销已发布的单个试用合并时，先核对父提交，确认第一父提交是原体验分支后再使用 `git revert -m 1 合并提交号`。
 
-后续如需常驻安装个人版，再单独配置打包名称、应用标识、数据目录、协议、CLI 和更新源。可用 PR 清单记录编号、提交、启用状态和用途，重建体验分支前逐项检查。本仓库初始配置只提供手动流程。
+## 构建 Apple Silicon 个人版
+
+`personal` 已合入 [Doubao CLI ACP #74141](https://github.com/stablyai/orca/pull/74141) 的 `15c104a9794c`。在终端用 `doubao --version` 确认可用，按需运行 `doubao login`，在新聊天的智能体列表里选择 **Doubao CLI**。自定义 MCP 服务不一定能在豆包中使用，注意会话中的服务跳过提示。
+
+在装好依赖、Xcode 和 Rust 工具链的 Mac 上执行以下命令。打包用本地临时签名，不上传发布。
+
+```bash
+set -e
+pnpm run build:desktop:assets
+pnpm run build:native
+pnpm run ensure:electron-runtime
+export ORCA_BUILD_COMMIT=$(git rev-parse HEAD)
+export ORCA_LOCAL_BUILD_VERSION=$(node --input-type=module -e "import {getLocalBuildIdentity} from './config/scripts/desktop-distribution/macos/build-mac-local.mjs';console.log(getLocalBuildIdentity().version)")
+CSC_NAME=- ORCA_COMPUTER_MACOS_SIGN_IDENTITY=- CSC_IDENTITY_AUTO_DISCOVERY=false \
+  pnpm exec electron-builder --config config/electron-builder.personal.cjs --mac dir --arm64 --publish never
+codesign --verify --deep --strict "dist/mac-arm64/Orca Dev.app"
+```
+
+将 `dist/mac-arm64/Orca Dev.app` 复制到个人应用目录。个人版使用 `io.github.wuxia101.orca.personal`，数据位于 `~/Library/Application Support/Orca Dev`，不接管 `orca://` 和官方更新。应用内置的命令行入口位于 `Contents/Resources/bin/orca`，不用替换系统的 `orca`。本地签名没有经过 Apple 公证。升级时手动重新打包，退出旧个人版后再替换。
