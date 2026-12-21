@@ -9,5 +9,17 @@ module.exports = {
   extraMetadata: { ...base.extraMetadata, name: 'orca-personal', productName },
   protocols: [],
   publish: null,
-  mac: { ...base.mac, identity: '-', fileAssociations: [] }
+  mac: {
+    ...base.mac,
+    identity: '-',
+    fileAssociations: [],
+    extraResources: [
+      ...base.mac.extraResources,
+      {
+        from: 'examples/plugins/tapd-tasks',
+        to: 'plugins/personal/tapd-tasks',
+        filter: ['orca-plugin.json', 'main.mjs', 'connection.html', 'connection.js', 'README.md']
+      }
+    ]
+  }
 }

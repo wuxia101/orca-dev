@@ -94,3 +94,14 @@ codesign --verify --deep --strict "dist/mac-arm64/Orca Dev.app"
 ```
 
 将 `dist/mac-arm64/Orca Dev.app` 复制到个人应用目录。个人版使用 `io.github.wuxia101.orca.personal`，数据位于 `~/Library/Application Support/Orca Dev`，不接管 `orca://` 和官方更新。应用内置的命令行入口位于 `Contents/Resources/bin/orca`，不用替换系统的 `orca`。本地签名没有经过 Apple 公证。升级时手动重新打包，退出旧个人版后再替换。
+
+## TAPD 任务
+
+Apple Silicon 个人版集成了[第三方任务源接口 #26282](https://github.com/stablyai/orca/pull/26282)和 [TAPD Tasks 示例 #47720](https://github.com/stablyai/orca/pull/47720)。打包时从 `examples/plugins/tapd-tasks` 复制插件。个人版首次启动插件系统时按本地插件安装，保留已有安装和用户的卸载选择。
+
+1. 在 **Settings → Plugins** 中审核并启用 **TAPD Tasks**（`local.tapd-tasks`）。它使用独立的 Node.js 进程，以你的用户权限执行代码。
+2. 填写一个 TAPD 项目数字 ID 和已添加到 Orca 的项目目录绝对路径。
+3. 在右侧栏 **TAPD Connection** 保存只读访问令牌。令牌只填在插件面板里。
+4. 在 **Tasks → TAPD** 中切换需求、缺陷、任务。可按标题或 `#完整ID` 搜索。从详情页选择 **Start workspace** 时会一起带入描述，确认项目和提示词后再创建工作区。
+
+插件只读，不会自动更新任务状态。插件卸载后不会随重启自动装回。需要重装或升级插件时，从个人版应用包的 `Contents/Resources/plugins/personal/tapd-tasks` 目录重新安装本地插件。

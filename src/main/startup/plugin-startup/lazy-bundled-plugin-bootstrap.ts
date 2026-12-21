@@ -1,4 +1,6 @@
 import { app } from 'electron'
+import { isPersonalMacBuild } from '../profile-startup/personal-mac-build'
+import { seedPersonalTapdPlugin } from './personal-tapd-plugin'
 import { pluginHostVersion } from '../../../shared/plugins/installation/plugin-host-version'
 import type { DesktopCore } from '../../core-desktop/desktop-core'
 import type { Store } from '../../persistence/loading-store/store'
@@ -72,9 +74,12 @@ export function createLazyBundledPluginBootstrapRequester(
     }
     void getCoordinator()
       .request()
-      .then((result) => {
+      .then(async (result) => {
         for (const failure of result?.errors ?? []) {
           console.warn(`[plugins] failed to publish bundled ${failure.pluginKey}:`, failure.error)
+        }
+        if (result && isPersonalMacBuild && app.isPackaged) {
+          await seedPersonalTapdPlugin(pluginService, process.resourcesPath)
         }
       })
       .catch((error) => console.warn('[plugins] failed to bootstrap bundled plugins:', error))
