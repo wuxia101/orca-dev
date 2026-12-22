@@ -83,6 +83,12 @@ export const SKILL_INSTALL_PROVIDERS = Object.freeze([
     workspaceSegments: null
   },
   {
+    id: 'doubao',
+    displayName: 'Doubao CLI',
+    globalSegments: null,
+    workspaceSegments: null
+  },
+  {
     id: 'codebuddy',
     displayName: 'CodeBuddy',
     globalSegments: ['.codebuddy', 'skills'],

@@ -52,6 +52,9 @@ export const DOUBAO_LAUNCH_SPEC: AcpLaunchSpec = {
   args: () => ['acp', 'serve'],
   env: {},
   dialect: {
+    // Doubao 2.41 reports skills as commands with an empty hint, just like /init.
+    skillDescription: ({ name, input, description }) =>
+      input?.hint === '' && !['init', 'review', 'compact'].includes(name) ? description : null,
     // The native selector has an ID, but no category in the ACP response.
     permissionConfig: { category: 'permissions', defaultId: '_permissions' }
   },

@@ -15,18 +15,14 @@ import { savedChatUiWithTerminalDefaultView } from '../../applying-settings/term
 
 import type { StoreRuntimeState } from '../store-runtime-state'
 import {
+  APP_RAIL_ROLLOUT_KEYS,
   EXISTING_PROFILE_ON_COHORT_KEYS,
   isTelemetryOnlyProfile,
   NEW_PROFILE_COHORT_SEEDS,
   NEW_PROFILE_UI_SEEDS,
-  ONE_SHOT_MIGRATION_MARKERS
+  ONE_SHOT_MIGRATION_MARKERS,
+  restoreDevSkillsPage
 } from './new-profile-cohort-seeds'
-
-const APP_RAIL_ROLLOUT_KEYS = [
-  'experimentalAppRail',
-  'experimentalActivityCenter',
-  'showPluginsButton'
-] as const
 
 type LoadedCohortMigrationOperationsRuntime = Pick<StoreRuntimeState, 'loadNeedsSave'>
 
@@ -56,6 +52,9 @@ export class LoadedCohortMigrationOperations {
         }
       }
     }
+    const restored = restoreDevSkillsPage(state)
+    this.runtime.loadNeedsSave ||= restored !== state
+    state = restored
     // Not defaults: a writer that spreads defaults into saved settings would turn existing profiles off.
     for (const key of EXISTING_PROFILE_ON_COHORT_KEYS) {
       if (typeof state.settings?.[key] !== 'boolean') {

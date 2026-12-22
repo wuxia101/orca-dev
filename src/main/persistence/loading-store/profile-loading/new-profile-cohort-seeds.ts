@@ -5,6 +5,27 @@ import type { PersistedState } from '../../../../shared/orca-profiles/persisted-
 import { DEFAULT_EXPERIMENTAL_SETTINGS } from '../../../../shared/settings/default-experimental-settings'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { getDefaultWorkspaceCleanupRules } from '../../../../shared/workspace-cleanup/workspace-cleanup-policy'
+import { isPersonalMacBuild } from '../../../startup/profile-startup/personal-mac-build'
+
+export const APP_RAIL_ROLLOUT_KEYS = [
+  'experimentalAppRail',
+  'experimentalActivityCenter',
+  'showPluginsButton'
+] as const
+
+/** Restore the Dev shortcut once, then respect the user's rail preferences. */
+export function restoreDevSkillsPage(state: PersistedState): PersistedState {
+  if (
+    state.settings?.skillsPageAvailable === true ||
+    (!isPersonalMacBuild && process.env.NODE_ENV !== 'development')
+  ) {
+    return state
+  }
+  return {
+    ...state,
+    settings: { ...state.settings, skillsPageAvailable: true, showSkillsButton: true }
+  }
+}
 
 /** What the first load would seed for a new profile; writers that run before it must seed the same. */
 export const NEW_PROFILE_COHORT_SEEDS = {

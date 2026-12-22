@@ -60,16 +60,14 @@ function providerHomeSources(
     const label = `${provider.displayName} home`
     const providers = skillProvidersFor(provider.id)
     const defaultPath = pathApi.join(home, ...provider.globalSegments)
-    const relocated = overrides[provider.id]
-    if (!relocated || relocated === defaultPath) {
-      return [source(id, label, defaultPath, 'home', providers, provider.id)]
-    }
-    if (!keepsDefaultHomes || !isSkillFolderOwnerOthersRead(provider.id)) {
-      return [source(id, label, relocated, 'home', providers, provider.id)]
+    const path = overrides[provider.id] || defaultPath
+    const root = source(id, label, path, 'home', providers, provider.id)
+    if (path === defaultPath || !keepsDefaultHomes || !isSkillFolderOwnerOthersRead(provider.id)) {
+      return [root]
     }
     // Agents that read this owner's folders join them to the user's home, whatever its override says.
     return [
-      { ...source(id, label, relocated, 'home', providers, provider.id), readers: 'owner' },
+      { ...root, readers: 'owner' },
       {
         ...source(
           `${id}-default`,
@@ -110,6 +108,7 @@ function providerRepoSources(
 
 // Home folders these agents also read; they install into the canonical `~/.agents/skills` root.
 const HOME_SKILL_FOLDERS: readonly (readonly [AgentType, string, readonly string[]])[] = [
+  ['doubao', 'Doubao CLI home', ['.doubao', 'skills']],
   ['gemini', 'Gemini CLI home', ['.gemini', 'skills']],
   ['droid', 'Droid home', ['.factory', 'skills']],
   ['pi', 'Pi home', ['.pi', 'agent', 'skills']],
@@ -121,6 +120,7 @@ const HOME_SKILL_FOLDERS: readonly (readonly [AgentType, string, readonly string
 
 // Project folders these agents also read; they install into the canonical `.agents/skills` root.
 const PROJECT_SKILL_FOLDERS: readonly (readonly [AgentType, string, SkillProvider[]])[] = [
+  ['doubao', '.doubao', ['agent-skills']],
   ['codex', '.codex', ['codex']],
   ['cursor', '.cursor', ['agent-skills']],
   ['droid', '.factory', ['agent-skills']],
