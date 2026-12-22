@@ -11,6 +11,7 @@ export type PluginTaskSourceRef = {
 export type PluginTaskSourceGlobalSettings = {
   /** Last plugin task source picked on Tasks (`<pluginKey>/<sourceId>`); null when a built-in source was picked last. */
   defaultPluginTaskSource?: string | null
+  hiddenPluginTaskSources?: string[]
 }
 
 /** Settings encoding: `<publisher>.<id>/<sourceId>`; neither part may contain `/`. */

@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react'
+import { useAppStoreKey } from './use-app-store-keys'
 import type { PluginHostListEntry } from '../../../shared/plugins/plugin-list-entry'
 import {
   ensurePluginPanelsLoaded,
@@ -44,6 +45,10 @@ export function usePluginTaskSources(): {
   useEffect(() => {
     ensurePluginPanelsLoaded()
   }, [])
-  const sources = useMemo(() => collectActivePluginTaskSources(plugins), [plugins])
+  const hidden = useAppStoreKey('settings', (settings) => settings?.hiddenPluginTaskSources)
+  const sources = useMemo(
+    () => collectActivePluginTaskSources(plugins).filter((source) => !hidden?.includes(source.key)),
+    [plugins, hidden]
+  )
   return { sources, ready: fetchStatus === 'ready' || fetchStatus === 'error' }
 }

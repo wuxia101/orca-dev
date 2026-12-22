@@ -15,6 +15,7 @@ import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { CodeHostSetupSteps } from './TaskSourceCodeHostSetup'
 import { JiraSetupSteps } from './TaskSourceJiraSetup'
 import { TaskSourceLinearSetup } from './TaskSourceLinearSetup'
+import { PluginTaskSourceCards } from './PluginTaskSourceCards'
 import { TaskSourceProviderCard } from './TaskSourceProviderCard'
 import {
   getStalledVisibleTaskProviders,
@@ -238,12 +239,17 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
             </TaskSourceProviderCard>
           )
         })}
+        <PluginTaskSourceCards
+          settings={settings}
+          updateSettings={updateSettings}
+          visibleProviders={visibleProviders}
+        />
       </SearchableSetting>
 
       <p data-settings-row="" className="py-3 text-xs text-muted-foreground">
         {t(
           'auto.components.settings.TasksPane.integrationsHint',
-          'Credentials for all providers also live under'
+          'Manage credentials for built-in providers under'
         )}{' '}
         <Button
           type="button"

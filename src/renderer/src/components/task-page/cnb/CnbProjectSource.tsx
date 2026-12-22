@@ -1,4 +1,4 @@
-import { useCnbInstalled } from './use-cnb-installed'
+import { useCnbTaskSourceVisible } from './use-cnb-installed'
 import { Button } from '@/components/ui/button'
 import { useCnbRead } from './cnb-task-client'
 import { useCnbLabels } from './cnb-task-labels'
@@ -20,7 +20,7 @@ function CnbRepositorySource({ onBrowse }: { onBrowse: () => void }) {
   )
 }
 export function CnbProjectSource({ onBrowse }: { onBrowse: () => void }) {
-  const installed = useCnbInstalled()
+  const installed = useCnbTaskSourceVisible()
   return installed && window.api.plugins?.cnbNativeTasks ? (
     <CnbRepositorySource onBrowse={onBrowse} />
   ) : null

@@ -1,5 +1,5 @@
 import { CnbIcon } from '@/components/icons/CnbIcon'
-import { useCnbInstalled } from './cnb/use-cnb-installed'
+import { useCnbTaskSourceVisible } from './cnb/use-cnb-installed'
 import type { TaskPageComposerActionsModel } from './use-task-page-composer-actions'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
@@ -52,7 +52,7 @@ export function TaskPageSourceBar({
     handleLinearTeamSelectionChange,
     handleLinearScopeOpen
   } = model
-  const hasCnb = useCnbInstalled()
+  const hasCnb = useCnbTaskSourceVisible()
   const hasCnbSource = hasCnb && visibleSourceOptions.some(({ id }) => id === 'github')
   const cnbSelected = hasCnbSource && taskSource === 'github' && model.forgeSource === 'cnb'
   return (

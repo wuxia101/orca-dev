@@ -106,6 +106,10 @@ Apple Silicon 个人版集成了[第三方任务源接口 #26282](https://github
 
 插件只读，不会自动更新任务状态。插件卸载后不会随重启自动装回。需要重装或升级插件时，从个人版应用包的 `Contents/Resources/plugins/personal/tapd-tasks` 目录重新安装本地插件。
 
+## 任务来源的显示设置
+
+在 **设置 → 任务来源** 展开 CNB 或 TAPD，查看配置入口。显示或隐藏只改变任务页，不会关闭插件或删除凭据。「插件已启用」只表示插件可以加载，仓库、项目与令牌仍需单独配置。CNB 与 GitHub 共用列表，隐藏 GitHub 也会隐藏 CNB。
+
 ## CNB 任务与代码评审
 
 个人版集成了 [CNB Tasks #54994](https://github.com/stablyai/orca/pull/54994) 和 [CNB Review #54103](https://github.com/stablyai/orca/pull/54103)，并复用了 [#70869](https://github.com/stablyai/orca/pull/70869) 的图标和本地 Git 远程地址识别逻辑。任务列表与评审直接调用 CNB API。终端和智能体可以另行使用官方 `@cnbcool/cnb-cli`、MCP 和 Skills。

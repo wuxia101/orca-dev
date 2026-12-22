@@ -1,5 +1,5 @@
 import { CnbIcon } from '@/components/icons/CnbIcon'
-import { useCnbInstalled } from '../cnb/use-cnb-installed'
+import { useCnbTaskSourceVisible } from '../cnb/use-cnb-installed'
 import type React from 'react'
 import { X } from 'lucide-react'
 import { toast } from 'sonner'
@@ -22,7 +22,7 @@ export function PluginTaskSourceBar({
   const closeTaskPage = appStoreActions.closeTaskPage
   const openTaskPage = appStoreActions.openTaskPage
   const updateSettings = appStoreActions.updateSettings
-  const hasCnb = useCnbInstalled()
+  const hasCnb = useCnbTaskSourceVisible()
   const builtinOptions = useVisibleBuiltinTaskSourceOptions()
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2">

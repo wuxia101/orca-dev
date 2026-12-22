@@ -25,6 +25,8 @@ type TaskSourceProviderCardProps = {
   canHide: boolean
   defaultExpanded: boolean
   onToggleVisible: () => void
+  statusLabel?: string
+  setupAction?: ReactNode
   children?: ReactNode
 }
 
@@ -67,6 +69,8 @@ export function TaskSourceProviderCard({
   canHide,
   defaultExpanded,
   onToggleVisible,
+  statusLabel,
+  setupAction,
   children
 }: TaskSourceProviderCardProps): React.JSX.Element {
   const t = useTranslate()
@@ -102,9 +106,10 @@ export function TaskSourceProviderCard({
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-semibold text-foreground">{name}</p>
             <IntegrationStatusPill tone={TASK_PROVIDER_SETUP_STATUS_TONE[status]}>
-              {getSetupStatusLabel(status, t)}
+              {statusLabel ?? getSetupStatusLabel(status, t)}
             </IntegrationStatusPill>
-            {isTaskProviderChecking(readiness) ||
+            {statusLabel ||
+            isTaskProviderChecking(readiness) ||
             status === 'ready' ||
             status === 'unavailable' ||
             status === 'hidden' ? null : (
@@ -117,20 +122,22 @@ export function TaskSourceProviderCard({
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
-          {!expanded ? (
-            <Button
-              type="button"
-              size="sm"
-              variant={visible ? 'outline' : 'secondary'}
-              // Keep the last visible provider keyboard-focusable so its lock reason remains discoverable.
-              aria-disabled={visibilityLocked}
-              className={cn(visibilityLocked && 'cursor-not-allowed opacity-60')}
-              aria-label={getShowInTasksActionLabel(visible, canHide, name, t)}
-              onClick={visibilityLocked ? undefined : onToggleVisible}
-            >
-              {getShowInTasksLabel(visible, canHide, t)}
-            </Button>
-          ) : null}
+          {!expanded
+            ? (setupAction ?? (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={visible ? 'outline' : 'secondary'}
+                  // Keep the last visible provider keyboard-focusable so its lock reason remains discoverable.
+                  aria-disabled={visibilityLocked}
+                  className={cn(visibilityLocked && 'cursor-not-allowed opacity-60')}
+                  aria-label={getShowInTasksActionLabel(visible, canHide, name, t)}
+                  onClick={visibilityLocked ? undefined : onToggleVisible}
+                >
+                  {getShowInTasksLabel(visible, canHide, t)}
+                </Button>
+              ))
+            : null}
           <Button
             type="button"
             size="icon-sm"

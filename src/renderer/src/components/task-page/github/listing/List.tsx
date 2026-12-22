@@ -1,5 +1,5 @@
 import { CnbIssueRows } from '../../cnb/CnbIssueRows'
-import { useCnbInstalled } from '../../cnb/use-cnb-installed'
+import { useCnbTaskSourceVisible } from '../../cnb/use-cnb-installed'
 import { RailPageScroll } from '@/components/rail-page/RailPage'
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
 import { useAppStore } from '@/store/index'
@@ -55,7 +55,7 @@ export function TaskPageGitHubList({
     totalPages,
     handleLoadNextPage
   } = model
-  const installed = useCnbInstalled()
+  const installed = useCnbTaskSourceVisible()
   const { forgeSource: source, setForgeSource: setSource } = model
   const mixed = installed && !!window.api.plugins?.cnbNativeTasks
   const githubLabel = t('auto.components.TaskPage.acef77f7ca', 'GitHub')

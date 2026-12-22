@@ -1,5 +1,18 @@
 {
   "tasks": {
+    "plugins": {
+      "github": "CNB 与 GitHub 共用任务列表，显示 CNB 时也会显示 GitHub。",
+      "cnb": "浏览 CNB 仓库的议题和合并请求，与 GitHub 共用任务列表",
+      "tapd": "浏览 TAPD 项目中的需求、缺陷和任务",
+      "manage": "管理插件",
+      "required": "需检查插件",
+      "enabled": "插件已启用",
+      "review": "前往设置 → 插件，检查插件状态并审核权限。",
+      "repository": "在集成中选择 CNB 仓库并管理访问令牌。",
+      "project": "在插件 → TAPD Tasks 中设置项目 ID 和项目目录，再到右侧栏的 TAPD Connection 保存访问令牌。",
+      "settings": "在设置 → 插件中管理此任务来源。",
+      "visibility": "隐藏来源后，插件和原有配置仍会保留。"
+    },
     "cnb": {
       "navigate": "浏览 CNB 任务",
       "linked": "已关联工作区",
@@ -11261,7 +11274,7 @@
           "incompleteBannerTitle": "部分可见提供商仍需设置",
           "incompleteBannerBody": "隐藏不用的提供商，或展开卡片完成其中的步骤",
           "providersDescription": "连接提供商，安装 Linear 技能，并选择“任务”中显示的数据来源。",
-          "integrationsHint": "各提供商的凭据也可在",
+          "integrationsHint": "内置提供商的凭据可在",
           "integrationsLink": "集成",
           "skillHint": " 中管理，连接 Linear 后，可到设置 → Linear 查看使用示例",
           "incompleteBannerBodyWithLinear": "展开提供商以连接或隐藏。对于 Linear，请配置 API 访问、安装技能并开启“在任务中显示”。",
