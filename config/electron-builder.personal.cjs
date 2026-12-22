@@ -20,11 +20,6 @@ module.exports = {
         from: 'examples/plugins/cnb-tasks',
         to: 'plugins/personal/cnb-tasks',
         filter: ['orca-plugin.json', 'src/*.ts', 'src/*.tsx']
-      },
-      {
-        from: 'examples/plugins/tapd-tasks',
-        to: 'plugins/personal/tapd-tasks',
-        filter: ['orca-plugin.json', 'main.mjs', 'connection.html', 'connection.js', 'README.md']
       }
     ]
   }

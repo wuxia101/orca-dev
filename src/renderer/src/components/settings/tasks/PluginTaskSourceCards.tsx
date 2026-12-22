@@ -58,9 +58,7 @@ export function PluginTaskSourceCards({
       ? t('tasks.plugins.github', 'Showing CNB also shows GitHub because they share a task list.')
       : cnb
         ? t('tasks.plugins.cnb', 'Browse CNB issues and pull requests alongside GitHub.')
-        : key === 'local.tapd-tasks/tapd'
-          ? t('tasks.plugins.tapd', 'Browse TAPD requirements, bugs and tasks.')
-          : plugin.name
+        : plugin.name
     const toggle = () => {
       updateSettings({
         hiddenPluginTaskSources: visible ? [...hidden, key] : hidden.filter((item) => item !== key),
@@ -111,12 +109,7 @@ export function PluginTaskSourceCards({
                       'tasks.plugins.repository',
                       'Choose a repository and manage the token in Integrations.'
                     )
-                  : key === 'local.tapd-tasks/tapd'
-                    ? t(
-                        'tasks.plugins.project',
-                        'Set the project ID and folder under Plugins → TAPD Tasks. Save the token in TAPD Connection in the right sidebar.'
-                      )
-                    : t('tasks.plugins.settings', 'Manage this source in Settings → Plugins.')
+                  : t('tasks.plugins.settings', 'Manage this source in Settings → Plugins.')
             }
             action={enabled && cnb ? <CnbConnectorLink /> : manage}
           />

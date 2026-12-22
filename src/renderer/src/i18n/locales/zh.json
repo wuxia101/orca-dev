@@ -3,13 +3,11 @@
     "plugins": {
       "github": "CNB 与 GitHub 共用任务列表，显示 CNB 时也会显示 GitHub。",
       "cnb": "浏览 CNB 仓库的议题和合并请求，与 GitHub 共用任务列表",
-      "tapd": "浏览 TAPD 项目中的需求、缺陷和任务",
       "manage": "管理插件",
       "required": "需检查插件",
       "enabled": "插件已启用",
       "review": "前往设置 → 插件，检查插件状态并审核权限。",
       "repository": "在集成中选择 CNB 仓库并管理访问令牌。",
-      "project": "在插件 → TAPD Tasks 中设置项目 ID 和项目目录，再到右侧栏的 TAPD Connection 保存访问令牌。",
       "settings": "在设置 → 插件中管理此任务来源。",
       "visibility": "隐藏来源后，插件和原有配置仍会保留。"
     },

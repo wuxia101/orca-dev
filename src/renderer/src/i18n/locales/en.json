@@ -3,13 +3,11 @@
     "plugins": {
       "github": "Showing CNB also shows GitHub because they share a task list.",
       "cnb": "Browse CNB issues and pull requests alongside GitHub.",
-      "tapd": "Browse TAPD requirements, bugs and tasks.",
       "manage": "Manage plugins",
       "required": "Check plugin",
       "enabled": "Plugin enabled",
       "review": "Review permissions and enable the plugin in Settings → Plugins.",
       "repository": "Choose a repository and manage the token in Integrations.",
-      "project": "Set the project ID and folder under Plugins → TAPD Tasks. Save the token in TAPD Connection in the right sidebar.",
       "settings": "Manage this source in Settings → Plugins.",
       "visibility": "Hiding the source keeps the plugin and its settings."
     },

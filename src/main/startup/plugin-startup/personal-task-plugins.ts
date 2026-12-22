@@ -11,27 +11,13 @@ export async function seedPersonalTaskPlugins(
   service: PluginService,
   resourcesPath: string
 ): Promise<void> {
-  for (const provider of ['tapd', 'cnb'] as const) {
-    try {
-      await seedTaskPlugin(service, resourcesPath, provider)
-    } catch (error) {
-      console.warn(`[plugins] failed to install ${provider} tasks:`, error)
-    }
-  }
-}
-
-async function seedTaskPlugin(
-  service: PluginService,
-  resourcesPath: string,
-  provider: 'tapd' | 'cnb'
-): Promise<void> {
-  const id = `${provider}-tasks`
+  const id = 'cnb-tasks'
   const pluginKey = `local.${id}`
   const { options } = service
   const pluginsDir = getUserPluginsDir(options.userDataPath)
   const source = join(resourcesPath, 'plugins', 'personal', id)
   // The marker survives uninstall so a later launch respects removal.
-  const marker = join(pluginsDir, `.personal-${provider}-seeded`)
+  const marker = join(pluginsDir, '.personal-cnb-seeded')
   const installed = await serializePluginMutation(pluginsDir, async () => {
     if (
       existsSync(marker) ||
