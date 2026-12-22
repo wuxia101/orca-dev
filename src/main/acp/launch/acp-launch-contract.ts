@@ -19,14 +19,9 @@ import type { AgentSessionAccountHome } from '../../../shared/agent-session/life
 import type * as discoveryPolicy from '../discovery/acp-model-discovery-policy'
 import type { AcpStructuredLaunch, AcpToolFreeStore } from './acp-structured-launch-resolution'
 import type * as acpProtocol from '../generated/acp-protocol.generated'
-import type { AcpAuthErrorClassifier } from './acp-auth-error-classifier'
+import type { AcpAuthErrorClassifier, AcpAuthObservedLaunch } from './acp-auth-error-classifier'
 import type { AcpConversationBackend } from './acp-conversation-backend-contract'
 import type { AcpSessionMcpOpener } from '../session/start/acp-session-mcp'
-
-type AcpAuthObservedLaunch = Pick<AcpStructuredLaunch, 'antigravityChatAuth'> &
-  Partial<Pick<AcpStructuredLaunch, 'command' | 'env' | 'envToDelete' | 'defaultEnv'>> & {
-    prefixArgs?: readonly string[]
-  }
 
 export type AcpSessionCompactionRun = {
   launch: Pick<AcpStructuredLaunch, 'command' | 'prefixArgs' | 'env' | 'envToDelete'>

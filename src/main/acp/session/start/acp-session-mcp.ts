@@ -34,7 +34,16 @@ export function createAcpSessionStarter(input: {
   assertStarting: () => void
   logger?: StructuredAgentSessionLogger
 }): AcpSessionStarter {
-  const { connection, launch, initialized, sessionId, meta, sessionMetaRefused, setup, assertStarting } = input
+  const {
+    connection,
+    launch,
+    initialized,
+    sessionId,
+    meta,
+    sessionMetaRefused,
+    setup,
+    assertStarting
+  } = input
   return (openCwd, reopen, resumeSessionId) => {
     const open = () =>
       openAcpSessionWithMcp(

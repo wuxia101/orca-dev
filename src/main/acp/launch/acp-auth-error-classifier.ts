@@ -1,8 +1,14 @@
 import type { AntigravityChatAuthConfig } from '../../../shared/agent-accounts/antigravity/antigravity-chat-auth-config'
 import type { AcpStructuredConnection } from '../process/acp-structured-connection'
+import type { AcpStructuredLaunch } from './acp-structured-launch-resolution'
 import { AcpAgentError } from '../transport/acp-errors'
 
 export const ACP_AUTH_REQUIRED_CODE = -32000
+
+export type AcpAuthObservedLaunch = Pick<AcpStructuredLaunch, 'antigravityChatAuth'> &
+  Partial<Pick<AcpStructuredLaunch, 'command' | 'env' | 'envToDelete' | 'defaultEnv'>> & {
+    prefixArgs?: readonly string[]
+  }
 
 export type AcpAuthErrorContext = {
   args: readonly string[]

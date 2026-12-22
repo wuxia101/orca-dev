@@ -84,9 +84,7 @@ describe('Doubao model listing parser', () => {
       )
     ).toEqual([])
     expect(
-      parseDoubaoModelListing(
-        listing([{ id: '', name: 'no id', is_default: true, efforts: [] }])
-      )
+      parseDoubaoModelListing(listing([{ id: '', name: 'no id', is_default: true, efforts: [] }]))
     ).toEqual([])
   })
 })
