@@ -1,11 +1,8 @@
 import { app } from 'electron'
-import { advanceCnbReviewCredentialRevision } from '../host/cnb-review-credential'
-import { getPluginsDataDir } from '../plugins/discovery/plugin-discovery'
-import {
-  PluginSecretsStore,
-  pluginSecretsProtection
-} from '../plugins/storage/plugin-secrets-store'
-import type { CnbReviewConfiguration } from '../../shared/source-control/hosted-review/cnb-review-configuration'
+import { advanceCnbReviewCredentialRevision } from '../../host/cnb-review-credential'
+import { getPluginsDataDir } from '../discovery/plugin-discovery'
+import { PluginSecretsStore, pluginSecretsProtection } from './plugin-secrets-store'
+import type { CnbReviewConfiguration } from '../../../shared/source-control/hosted-review/cnb-review-configuration'
 
 function cnbVault() {
   // Reuse the installed CNB Tasks vault for existing profiles and plugin interoperability.

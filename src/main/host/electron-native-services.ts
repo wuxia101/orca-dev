@@ -38,7 +38,7 @@ export function installElectronNativeServices(): void {
   // Desktop integrations use Chromium networking; Node differs in proxy environment and user agent.
   setMainHttpClient(electronHttpClient)
   setCnbReviewTokenReader(async () => {
-    const { getCnbReviewToken } = await import('../cnb/review-configuration')
+    const { getCnbReviewToken } = await import('../plugins/storage/cnb-review-configuration')
     return getCnbReviewToken()
   })
   // Only Electron supplies streaming speech services; other hosts reject speech calls.

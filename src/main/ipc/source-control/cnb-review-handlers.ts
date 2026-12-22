@@ -9,11 +9,12 @@ import { resolveHostedReviewWorktreePath } from './hosted-review'
 
 export function registerCnbReviewHandlers(store: Store, ipc: IpcHandleRegistrar): void {
   ipc.handle('cnbReview:configuration', async () => {
-    const { getCnbReviewConfiguration } = await import('../../cnb/review-configuration')
+    const { getCnbReviewConfiguration } =
+      await import('../../plugins/storage/cnb-review-configuration')
     return getCnbReviewConfiguration()
   })
   ipc.handle('cnbReview:setToken', async (_event, token: unknown) => {
-    const { setCnbReviewToken } = await import('../../cnb/review-configuration')
+    const { setCnbReviewToken } = await import('../../plugins/storage/cnb-review-configuration')
     setCnbReviewToken(token)
   })
   ipc.handle('cnbReview:scopes', async () => {
