@@ -6,6 +6,8 @@ module.exports = {
   ...base,
   appId: 'io.github.wuxia101.orca.personal',
   productName,
+  // Custom output directories under dist must not pull sibling builds into app.asar.
+  files: [...base.files, '!dist{,/**/*}'],
   extraMetadata: { ...base.extraMetadata, name: 'orca-personal', productName },
   protocols: [],
   publish: null,
