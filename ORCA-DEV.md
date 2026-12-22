@@ -93,7 +93,9 @@ CSC_NAME=- ORCA_COMPUTER_MACOS_SIGN_IDENTITY=- CSC_IDENTITY_AUTO_DISCOVERY=false
 codesign --verify --deep --strict "dist/mac-arm64/Orca Dev.app"
 ```
 
-将 `dist/mac-arm64/Orca Dev.app` 复制到个人应用目录。个人版使用 `io.github.wuxia101.orca.personal`，数据位于 `~/Library/Application Support/Orca Dev`，不接管 `orca://` 和官方更新。应用内置的命令行入口位于 `Contents/Resources/bin/orca`，不用替换系统的 `orca`。本地签名没有经过 Apple 公证。升级时手动重新打包，退出旧个人版后再替换。
+将 `dist/mac-arm64/Orca Dev.app` 安装到 `/Applications/Orca Dev.app`。安装后从该路径启动，默认图标右下角有橙色 D。不要从其他工作树的 `dist` 目录启动旧构建，它们共用个人版配置，可能无法识别 TAPD 等插件。个人版使用 `io.github.wuxia101.orca.personal`，数据位于 `~/Library/Application Support/Orca Dev`，不接管 `orca://` 和官方更新。应用内置的命令行入口位于 `Contents/Resources/bin/orca`，不用替换系统的 `orca`。本地签名没有经过 Apple 公证。升级时手动重新打包，退出旧个人版主程序后再替换。
+
+个人版的 macOS 安装图标 `resources/build/orca-dev.icns` 与运行时默认图标均来自 `resources/icon-dev-mac.png`。更换素材时，用 `iconutil` 重新打包各尺寸的图标。
 
 ## TAPD 任务
 

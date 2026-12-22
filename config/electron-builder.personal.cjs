@@ -11,6 +11,7 @@ module.exports = {
   publish: null,
   mac: {
     ...base.mac,
+    icon: 'resources/build/orca-dev.icns',
     identity: '-',
     fileAssociations: [],
     extraResources: [
