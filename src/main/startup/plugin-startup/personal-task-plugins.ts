@@ -1,8 +1,8 @@
-import { existsSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { getUserPluginsDir } from '../../plugins/discovery/plugin-discovery'
 import { installStagedPluginTree } from '../../plugins/installation/plugin-install-staging'
+import { pluginPathExists } from '../../plugins/installation/plugin-path-exists'
 import { serializePluginMutation } from '../../plugins/installation/plugin-mutation-queue'
 import { teamAllowsMemberPluginSource } from '../../plugins/installation/plugin-team-install-policy'
 import type { PluginService } from '../../plugins/plugin-service'
@@ -20,7 +20,7 @@ export async function seedPersonalTaskPlugins(
   const marker = join(pluginsDir, '.personal-cnb-seeded')
   const installed = await serializePluginMutation(pluginsDir, async () => {
     if (
-      existsSync(marker) ||
+      (await pluginPathExists(marker)) ||
       !options.isPluginSystemEnabled() ||
       !teamAllowsMemberPluginSource() ||
       options.getRequiredPlugins?.()?.includes(pluginKey) ||
@@ -28,7 +28,10 @@ export async function seedPersonalTaskPlugins(
     ) {
       return false
     }
-    if (existsSync(join(pluginsDir, pluginKey)) || service.findValidPlugin(pluginKey)) {
+    if (
+      (await pluginPathExists(join(pluginsDir, pluginKey))) ||
+      service.findValidPlugin(pluginKey)
+    ) {
       await writeFile(marker, '', { flag: 'wx' })
       return false
     }

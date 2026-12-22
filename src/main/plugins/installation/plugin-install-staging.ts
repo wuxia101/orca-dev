@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs'
 import { mkdir, realpath, rm } from 'node:fs/promises'
 import { join, relative, resolve, sep } from 'node:path'
 import {
@@ -25,6 +24,7 @@ import type {
 import { validatePluginInstallTree } from '../artifacts/plugin-artifact-validation'
 import { renameWithWindowsRetry } from '../../filesystem/windows-rename-retry'
 import { hashPluginTree } from '../artifacts/plugin-content-hash'
+import { pluginPathExists } from './plugin-path-exists'
 import { publishPluginInstall } from './plugin-install-publication'
 import { readPluginManifestText } from '../artifacts/plugin-manifest-file'
 import { pluginInstallTrustError } from './plugin-install-trust'
@@ -204,14 +204,16 @@ export async function installStagedPluginTree(input: {
   const pluginKey = sourceInspection.pluginKey
   const pluginDir = join(input.pluginsDir, pluginKey)
   const versionDir = join(pluginDir, sourceInspection.contentHash)
-  if (existsSync(versionDir) && input.repairCorruptedVersion) {
+  let versionExists = await pluginPathExists(versionDir)
+  if (versionExists && input.repairCorruptedVersion) {
     const existingHash = await hashPluginTree(versionDir)
     if (!existingHash.ok || existingHash.hash !== sourceInspection.contentHash) {
       // Release-index-verified bundled bytes can repair damaged immutable installs.
       await rm(versionDir, { recursive: true, force: true })
+      versionExists = false
     }
   }
-  if (!existsSync(versionDir)) {
+  if (!versionExists) {
     const stagedVersionDir = `${versionDir}.staging`
     try {
       await rm(stagedVersionDir, { recursive: true, force: true })
