@@ -32,7 +32,7 @@ import {
   normalizeRemoteHostedReviewPath
 } from './hosted-review-for-branch'
 
-async function resolveHostedReviewWorktreePath(
+export async function resolveHostedReviewWorktreePath(
   repo: Repo,
   store: Store,
   worktreePath: string | undefined,

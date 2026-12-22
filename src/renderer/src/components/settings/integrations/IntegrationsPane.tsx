@@ -1,7 +1,9 @@
+import { CnbReviewIntegrationCard } from '../../integrations/cnb/CnbReviewIntegrationCard'
 import { useState } from 'react'
 import { Collapsible } from '../../ui/collapsible'
 import { IntegrationRowOpen } from '../../integrations/presentation/integration-card-shell'
 import { useSettingsTargetReveal } from '../section-layout/settings-target-highlight'
+import { CnbIntegrationCard } from '../../integrations/cnb/CnbIntegrationCard'
 import {
   AzureDevOpsIntegrationCard,
   GiteaIntegrationCard
@@ -122,6 +124,11 @@ export function IntegrationsPane({
           <ProviderRow {...directory} id={INTEGRATION_SETTING_TARGET_IDS.azuredevops}>
             <AzureDevOpsIntegrationCard {...reviewCardProps} />
           </ProviderRow>
+          {hostScope.target.kind !== 'environment' && window.api.cnbReview && (
+            <ProviderRow {...directory} id={INTEGRATION_SETTING_TARGET_IDS.cnbReview}>
+              <CnbReviewIntegrationCard />
+            </ProviderRow>
+          )}
           <ProviderRow {...directory} id={INTEGRATION_SETTING_TARGET_IDS.gitea}>
             <GiteaIntegrationCard {...reviewCardProps} />
           </ProviderRow>
@@ -134,6 +141,11 @@ export function IntegrationsPane({
             'Browse tasks and start workspaces with linked issue details.'
           )}
         >
+          {hostScope.target.kind !== 'environment' && window.api.plugins?.cnbNativeTasks && (
+            <ProviderRow {...directory} id={INTEGRATION_SETTING_TARGET_IDS.cnb}>
+              <CnbIntegrationCard />
+            </ProviderRow>
+          )}
           <ProviderRow {...directory} id={INTEGRATION_SETTING_TARGET_IDS.linear}>
             <LinearIntegrationCard hostScope={hostScope} />
           </ProviderRow>

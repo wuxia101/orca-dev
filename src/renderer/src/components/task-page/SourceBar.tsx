@@ -1,3 +1,5 @@
+import { CnbIcon } from '@/components/icons/CnbIcon'
+import { useCnbInstalled } from './cnb/use-cnb-installed'
 import type { TaskPageComposerActionsModel } from './use-task-page-composer-actions'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
@@ -50,6 +52,9 @@ export function TaskPageSourceBar({
     handleLinearTeamSelectionChange,
     handleLinearScopeOpen
   } = model
+  const hasCnb = useCnbInstalled()
+  const hasCnbSource = hasCnb && visibleSourceOptions.some(({ id }) => id === 'github')
+  const cnbSelected = hasCnbSource && taskSource === 'github' && model.forgeSource === 'cnb'
   return (
     <>
       <div
@@ -62,7 +67,7 @@ export function TaskPageSourceBar({
             <TaskPageSourceIconButton
               key={source.id}
               label={sourceAvailabilityNotice?.label ?? source.label}
-              active={taskSource === source.id}
+              active={taskSource === source.id && !cnbSelected}
               disabled={Boolean(source.disabled || sourceAvailabilityNotice?.blocking)}
               dataTaskSource={source.id}
               onSelect={() => {
@@ -70,6 +75,9 @@ export function TaskPageSourceBar({
                   return
                 }
                 taskSourceManuallyChangedRef.current = true
+                if (source.id === 'github') {
+                  model.setForgeSource('all')
+                }
                 openTaskPage(
                   {
                     taskSource: source.id
@@ -92,6 +100,22 @@ export function TaskPageSourceBar({
             </TaskPageSourceIconButton>
           )
         })}
+        {hasCnbSource && (
+          <TaskPageSourceIconButton
+            label={t('tasks.cnb.navigate', 'Browse CNB tasks')}
+            dataTaskSource="cnb"
+            active={cnbSelected}
+            onSelect={() => {
+              taskSourceManuallyChangedRef.current = true
+              model.setForgeSource('cnb')
+              model.setGithubMode('items')
+              model.setTaskResumeState({ githubMode: 'items' })
+              openTaskPage({ taskSource: 'github' }, { recordTasksInteraction: false })
+            }}
+          >
+            <CnbIcon className="size-3.5" />
+          </TaskPageSourceIconButton>
+        )}
         <TaskPagePluginSourceButtons activeKey={null} />
       </div>
       {taskSource === 'linear' && linearConnected ? (

@@ -1,5 +1,9 @@
 import { dismissVisibleSparsePresetEditor } from '@/components/sparse/sparse-preset-draft'
-import { hasComposerModalUnsavedDraft, type ComposerModalData } from './composer-modal-data'
+import {
+  composerRecoveryTarget,
+  hasComposerModalUnsavedDraft,
+  type ComposerModalData
+} from './composer-modal-data'
 import { toast } from 'sonner'
 import {
   formatWorkspaceCreateError,
@@ -239,6 +243,7 @@ function QuickTabBody({
     await submitQuick(quickAgent, {
       // Blank Terminal is the setup-only create: no agent, and no extra shell beside setup.
       setupOnly: quickAgent === null,
+      cnbReferenceUrl: modalData.cnbReferenceUrl,
       launchChoice: launchSelection.choice,
       onLegacyPreparationFailure: (error) => {
         if (isSubmissionCancelled()) {
@@ -249,14 +254,7 @@ function QuickTabBody({
           prefilledName: cardProps.name,
           initialRepoId: cardProps.repoId,
           initialBaseBranch: cardProps.baseBranch,
-          initialWorkspaceTarget:
-            cardProps.selectedProjectId && cardProps.selectedRepoExecutionHostId
-              ? {
-                  projectId: cardProps.selectedProjectId,
-                  hostId: cardProps.selectedRepoExecutionHostId,
-                  projectHostSetupId: cardProps.selectedProjectHostSetupId ?? null
-                }
-              : modalData.initialWorkspaceTarget,
+          initialWorkspaceTarget: composerRecoveryTarget(cardProps, modalData),
           linkedWorkItem: cardProps.linkedWorkItem,
           recovery: { ...quickAgentPick, agent: quickAgent, note: cardProps.note }
         }

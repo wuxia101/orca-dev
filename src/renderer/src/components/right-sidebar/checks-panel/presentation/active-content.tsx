@@ -1,3 +1,5 @@
+import { CnbReviewFiles } from './cnb-review-files'
+import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import {
   forgeCredentialTarget,
   forgeOwnerHostIdForWorkspace
@@ -209,7 +211,7 @@ export function ChecksPanelActiveContent({
             updatedAt={activeReview.updatedAt}
           />
         )}
-        {activeReview && activeWorktree && repo && (
+        {activeReview.provider !== 'cnb' && activeWorktree && repo && (
           <HostedReviewActions
             review={activeReview}
             githubPR={pr}
@@ -246,7 +248,35 @@ export function ChecksPanelActiveContent({
           />
         </>
       )}
-      {!isDetailedReviewProvider ? (
+      {activeReview.provider === 'cnb' ? (
+        <>
+          {repo && activeWorktree && (
+            <CnbReviewFiles
+              key={JSON.stringify([activeWorktree.id, activeReview.url, activeReview.headSha])}
+              repoId={repo.id}
+              repoPath={repo.path}
+              repoOwnerExecutionHostId={getRepoExecutionHostId(repo)}
+              worktreePath={activeWorktree.path}
+              number={activeReview.number}
+              reviewUrl={activeReview.url}
+            />
+          )}
+          <ChecksList
+            checks={activeReview.cnbChecks ?? []}
+            checksError={
+              activeReview.cnbChecks
+                ? null
+                : t('cnbReview.checks.unavailable', 'CNB checks are unavailable')
+            }
+            checksLoading={false}
+            checkDetailsContextKey={JSON.stringify([
+              activeWorktreeId,
+              activeReview.url,
+              activeReview.headSha
+            ])}
+          />
+        </>
+      ) : !isDetailedReviewProvider ? (
         <SummaryOnlyHostedReviewChecks review={activeReview} />
       ) : (
         <>

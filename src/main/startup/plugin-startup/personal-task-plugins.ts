@@ -7,17 +7,31 @@ import { serializePluginMutation } from '../../plugins/installation/plugin-mutat
 import { teamAllowsMemberPluginSource } from '../../plugins/installation/plugin-team-install-policy'
 import type { PluginService } from '../../plugins/plugin-service'
 
-const pluginKey = 'local.tapd-tasks'
-
-export async function seedPersonalTapdPlugin(
+export async function seedPersonalTaskPlugins(
   service: PluginService,
   resourcesPath: string
 ): Promise<void> {
+  for (const provider of ['tapd', 'cnb'] as const) {
+    try {
+      await seedTaskPlugin(service, resourcesPath, provider)
+    } catch (error) {
+      console.warn(`[plugins] failed to install ${provider} tasks:`, error)
+    }
+  }
+}
+
+async function seedTaskPlugin(
+  service: PluginService,
+  resourcesPath: string,
+  provider: 'tapd' | 'cnb'
+): Promise<void> {
+  const id = `${provider}-tasks`
+  const pluginKey = `local.${id}`
   const { options } = service
   const pluginsDir = getUserPluginsDir(options.userDataPath)
-  const source = join(resourcesPath, 'plugins', 'personal', 'tapd-tasks')
+  const source = join(resourcesPath, 'plugins', 'personal', id)
   // The marker survives uninstall so a later launch respects removal.
-  const marker = join(pluginsDir, '.personal-tapd-seeded')
+  const marker = join(pluginsDir, `.personal-${provider}-seeded`)
   const installed = await serializePluginMutation(pluginsDir, async () => {
     if (
       existsSync(marker) ||

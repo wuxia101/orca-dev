@@ -40,6 +40,9 @@ const CORE_PLUGIN_IPC_CHANNELS = [
   'plugins:panelAction',
   'plugins:panelState',
   'plugins:invokeCommand',
+  'plugins:updateCnbToken',
+  'plugins:cnbNativeTasks',
+  'plugins:listCnbIssues',
   'plugins:invokeTaskSource',
   'plugins:getLogs',
   'plugins:refresh'

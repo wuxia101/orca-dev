@@ -1,3 +1,4 @@
+import { cnbAttachmentFromUrl } from '../../../../../../shared/workspace-attachments/cnb-attachment-from-url'
 import { toast } from 'sonner'
 import {
   buildFolderWorkspaceStartupPayload,
@@ -40,45 +41,43 @@ import { translate } from '@/i18n/i18n'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import type { SubmitFolderWorkspaceCreateParams } from './folder-workspace-composer-submit-input'
 
-export async function submitFolderWorkspaceCreate({
-  projectGroup,
-  setupSupported = false,
-  setupApproval,
-  isCancelled = () => false,
-  name,
-  lastAutoName,
-  linkedWorkItem,
-  linkedTaskSourceContext,
-  note,
-  quickAgent,
-  launchChoice,
-  launchInputs,
-  legacyLaunchInputs,
-  sessionOptions: requestedSessionOptions,
-  chatSessionOptions: requestedChatSessionOptions,
-  autoRenameBranchFromWork,
-  settings,
-  agentCmdOverrides,
-  agentArgs: requestedAgentArgs,
-  agentEnv,
-  terminalWindowsShell,
-  launchSource = 'sidebar',
-  runtimeEnvironmentId = null,
-  createFolderWorkspace,
-  onOpenChange
-}: SubmitFolderWorkspaceCreateParams): Promise<boolean> {
+export async function submitFolderWorkspaceCreate(
+  input: SubmitFolderWorkspaceCreateParams
+): Promise<boolean> {
+  const {
+    projectGroup,
+    setupSupported = false,
+    setupApproval,
+    isCancelled = () => false,
+    name,
+    linkedWorkItem,
+    cnbReferenceUrl,
+    linkedTaskSourceContext,
+    note,
+    quickAgent,
+    launchChoice,
+    launchInputs,
+    legacyLaunchInputs,
+    sessionOptions: requestedSessionOptions,
+    chatSessionOptions: requestedChatSessionOptions,
+    autoRenameBranchFromWork,
+    settings,
+    agentCmdOverrides,
+    agentArgs: requestedAgentArgs,
+    agentEnv,
+    terminalWindowsShell,
+    launchSource = 'sidebar',
+    runtimeEnvironmentId = null,
+    createFolderWorkspace,
+    onOpenChange
+  } = input
   const legacyInputs = legacyLaunchInputs ?? launchInputs
   const agentArgs = legacyInputs ? legacyInputs.agentArgs : requestedAgentArgs
   const sessionOptions = launchInputs ? launchInputs.sessionOptions : requestedSessionOptions
   const chatSessionOptions = launchInputs
     ? launchInputs.chatSessionOptions
     : requestedChatSessionOptions
-  const workspaceName = resolveFolderWorkspaceName({
-    projectGroup,
-    name,
-    lastAutoName,
-    linkedWorkItem
-  })
+  const workspaceName = resolveFolderWorkspaceName(input)
   const launchHost = getFolderWorkspaceAgentLaunchFact(
     useAppStore.getState(),
     readRuntimeStatuses(),
@@ -193,21 +192,20 @@ export async function submitFolderWorkspaceCreate({
     ...(setupSupported ? setupApproval : {}),
     ...(setupSupported && structuredLaunch ? { agentLaunchMode: 'structured' as const } : {}),
     ...(hostStartsTerminal
-      ? {
-          ...buildFolderWorkspaceHostStartupPayload({
-            quickAgent,
-            note,
-            launchDraftPrompt,
-            agentArgs,
-            sessionOptions,
-            launchSource
-          })
-        }
+      ? buildFolderWorkspaceHostStartupPayload({
+          quickAgent,
+          note,
+          launchDraftPrompt,
+          agentArgs,
+          sessionOptions,
+          launchSource
+        })
       : {}),
     projectGroupId: projectGroup.id,
     name: workspaceName,
     // Retain the SSH target even when another host owns the focused runtime.
     connectionId: projectGroup.connectionId ?? null,
+    ...cnbAttachmentFromUrl(cnbReferenceUrl),
     linkedTask: toFolderWorkspaceLinkedTask(linkedWorkItem),
     ...(linkedTaskSourceContext ? { linkedTaskSourceContext } : {}),
     ...(quickAgent ? { createdWithAgent: quickAgent } : {}),

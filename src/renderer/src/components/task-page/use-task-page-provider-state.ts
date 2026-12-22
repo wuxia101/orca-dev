@@ -1,3 +1,5 @@
+import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { appStoreActions } from '@/store/actions'
 import type { TaskPageSourceAvailabilityModel } from './use-task-page-source-availability'
 import { useRef, useState, useEffect, useMemo } from 'react'
 import { resolveVisibleTaskProvider } from '../../../../shared/work-items/task-providers'
@@ -61,6 +63,8 @@ export function useTaskPageProviderState(model: TaskPageSourceAvailabilityModel)
   }, [settings?.defaultTaskSource, taskSource, visibleTaskProviders, setTaskSource])
 
   const projectModeVisible = taskSource === 'github'
+  const forgeSource = useAppStoreKey('taskForgeSource')
+  const setForgeSource = appStoreActions.setTaskForgeSource
   const [githubMode, setGithubMode] = useState<'items' | 'project'>('items')
 
   // Like Linear, fetch GitLab directly for the primary repo without GitHub’s workItemsCache/aggregation path.
@@ -188,6 +192,8 @@ export function useTaskPageProviderState(model: TaskPageSourceAvailabilityModel)
   nextModel.activeGitlabFilter = activeGitlabFilter
   nextModel.displayedGitLabItems = displayedGitLabItems
   return Object.assign(nextModel, {
+    forgeSource,
+    setForgeSource,
     gitlabTodosError,
     setGitlabTodosError,
     gitlabSearchInput,

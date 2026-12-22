@@ -105,3 +105,14 @@ Apple Silicon 个人版集成了[第三方任务源接口 #26282](https://github
 4. 在 **Tasks → TAPD** 中切换需求、缺陷、任务。可按标题或 `#完整ID` 搜索。从详情页选择 **Start workspace** 时会一起带入描述，确认项目和提示词后再创建工作区。
 
 插件只读，不会自动更新任务状态。插件卸载后不会随重启自动装回。需要重装或升级插件时，从个人版应用包的 `Contents/Resources/plugins/personal/tapd-tasks` 目录重新安装本地插件。
+
+## CNB 任务与代码评审
+
+个人版集成了 [CNB Tasks #54994](https://github.com/stablyai/orca/pull/54994) 和 [CNB Review #54103](https://github.com/stablyai/orca/pull/54103)，并复用了 [#70869](https://github.com/stablyai/orca/pull/70869) 的图标和本地 Git 远程地址识别逻辑。任务列表与评审直接调用 CNB API。终端和智能体可以另行使用官方 `@cnbcool/cnb-cli`、MCP 和 Skills。
+
+1. 在 **Settings → Plugins** 审核 **CNB 任务**（`local.cnb-tasks`）。它能以当前用户权限执行代码、读取工作区及创建工作区。首次安装后等待审核，卸载后保留卸载选择。
+2. 在本机的 **Settings → Integrations → Task providers → CNB** 选择检测出的本地 CNB 仓库，或填写 `组织/项目` 并保存。一次配置一个仓库。只检测到一个仓库时会预填，仍需确认保存。
+3. 在 **Tasks** 顶部选择 CNB 图标，切换 Issue 和 PR，打开详情后可以关联工作区。CNB 复用 GitHub 任务表，请保留 GitHub 任务源可见。写操作需预览和确认，能执行的操作取决于账号和令牌权限。
+4. **Source Control → Checks** 根据 Git 远程地址和分支匹配 CNB PR，展示变更文件和检查。此功能可以独立使用。
+
+桌面任务和评审共用同一份受系统保护的 CNB 令牌。**Settings → Integrations → Review providers → CNB** 也能管理它，更新或删除会同时影响两处。只授予实际所需权限。CLI 和 MCP 的凭据独立管理，应用不会自动复制它们。升级插件时可从应用的 `Contents/Resources/plugins/personal/cnb-tasks` 重新安装。

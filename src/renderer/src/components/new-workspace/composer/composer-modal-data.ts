@@ -1,3 +1,4 @@
+import type { NewWorkspaceComposerCardProps } from './new-workspace-composer-card-props'
 import type {
   AgentPickerDraft,
   AgentPickerEntry
@@ -23,6 +24,7 @@ export type ComposerModalData = {
     contextKey?: string
   }
   directSetup?: DirectWorkItemSetupRequest
+  cnbReferenceUrl?: string
   prefilledName?: string
   initialRepoId?: string
   initialEphemeralVmRecipeId?: string
@@ -67,4 +69,21 @@ export function hasComposerModalUnsavedDraft(
     Boolean(cardProps.sparseSelectedPresetId) ||
     Boolean(pickerDraft?.pendingArguments?.trim() || pickerDraft?.arguments?.trim())
   )
+}
+
+export function composerRecoveryTarget(
+  card: Pick<
+    NewWorkspaceComposerCardProps,
+    'selectedProjectId' | 'selectedRepoExecutionHostId' | 'selectedProjectHostSetupId'
+  >,
+  modal: ComposerModalData
+): ComposerModalData['initialWorkspaceTarget'] {
+  if (!card.selectedProjectId || !card.selectedRepoExecutionHostId) {
+    return modal.initialWorkspaceTarget
+  }
+  return {
+    projectId: card.selectedProjectId,
+    hostId: card.selectedRepoExecutionHostId,
+    projectHostSetupId: card.selectedProjectHostSetupId ?? null
+  }
 }

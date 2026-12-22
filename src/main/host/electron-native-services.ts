@@ -1,5 +1,7 @@
 import { installScreencastFitScaleReporting } from '../browser/cdp/screencast/browser-screencast-fit-scale'
 import { ipcMain, powerMonitor, session } from 'electron'
+import { getCnbReviewToken } from '../cnb/review-configuration'
+import { setCnbReviewTokenReader } from './cnb-review-credential'
 import { setPtyHostBindings } from '../ipc/pty/pty-host-bindings'
 import { windowOfSender } from '../window/app-window-registry'
 import { electronRuntimeDesktopSurface } from './electron-runtime-desktop-surface'
@@ -36,6 +38,7 @@ export function installElectronNativeServices(): void {
   setDefaultProxySessionResolver(() => session.defaultSession)
   // Desktop integrations use Chromium networking; Node differs in proxy environment and user agent.
   setMainHttpClient(electronHttpClient)
+  setCnbReviewTokenReader(getCnbReviewToken)
   // Only Electron supplies streaming speech services; other hosts reject speech calls.
   setSpeechServiceFactoriesLoader(() =>
     import('./electron-speech-services').then((module) => module.electronSpeechServiceFactories)

@@ -1,3 +1,5 @@
+import { CnbIcon } from '@/components/icons/CnbIcon'
+import { useCnbInstalled } from '../cnb/use-cnb-installed'
 import type React from 'react'
 import { X } from 'lucide-react'
 import { toast } from 'sonner'
@@ -20,6 +22,7 @@ export function PluginTaskSourceBar({
   const closeTaskPage = appStoreActions.closeTaskPage
   const openTaskPage = appStoreActions.openTaskPage
   const updateSettings = appStoreActions.updateSettings
+  const hasCnb = useCnbInstalled()
   const builtinOptions = useVisibleBuiltinTaskSourceOptions()
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -47,6 +50,9 @@ export function PluginTaskSourceBar({
             active={false}
             dataTaskSource={option.id}
             onSelect={() => {
+              if (option.id === 'github') {
+                appStoreActions.setTaskForgeSource('all')
+              }
               openTaskPage({ taskSource: option.id }, { recordTasksInteraction: false })
               void updateSettings({
                 defaultTaskSource: option.id,
@@ -61,6 +67,20 @@ export function PluginTaskSourceBar({
             <option.Icon className="size-3.5" />
           </TaskPageSourceIconButton>
         ))}
+        {hasCnb && builtinOptions.some(({ id }) => id === 'github') && (
+          <TaskPageSourceIconButton
+            label={t('tasks.cnb.navigate', 'Browse CNB tasks')}
+            dataTaskSource="cnb"
+            active={false}
+            onSelect={() => {
+              appStoreActions.setTaskForgeSource('cnb')
+              appStoreActions.setTaskResumeState({ githubMode: 'items' })
+              openTaskPage({ taskSource: 'github' }, { recordTasksInteraction: false })
+            }}
+          >
+            <CnbIcon className="size-3.5" />
+          </TaskPageSourceIconButton>
+        )}
         <TaskPagePluginSourceButtons activeKey={source.key} />
       </div>
       <div
